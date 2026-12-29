@@ -1,0 +1,52 @@
+<div xmlns:c="http://java.sun.com/jsp/jstl/core"
+ xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+ xmlns:spring="http://www.springframework.org/tags"
+ xmlns:jsp="http://java.sun.com/JSP/Page"
+ xmlns:str="http://jakarta.apache.org/taglibs/string-1.1">
+
+ <jsp:directive.page contentType="text/html;charset=UTF-8" />
+ <jsp:output omit-xml-declaration="yes" />
+ 
+ <c:set var="externalQueryUrl" value="${element.getExternalQueryURL() }" />
+ <div class="panel-group" id="accordion">
+  <div class="panel panel-default">
+   <div class="panel-heading">
+    <h4 class="panel-title">
+     <a data-toggle="collapse" data-parent="#accordion"
+      href="#collapseOne"> Solr Params </a>
+      <c:if test="${not empty externalQueryUrl}">
+       <span class="pull-right"><a
+        href="${externalQueryUrl }" target="_new">Execute on external Server
+        <i class="glyphicon glyphicon-share-alt"><!--  --></i></a>
+        </span>
+      </c:if>
+    </h4>
+
+   </div>
+   <div id="collapseOne" class="panel-collapse collapse">
+    <div class="panel-body">
+     <ul>
+      <c:forEach items="${fn:split(element.request,'&amp;')}" var="qparam">
+      <str:decodeUrl var="thisparam">${qparam}</str:decodeUrl>
+       <li><str:decodeUrl>${fn:replace(thisparam,',',', ')}</str:decodeUrl></li>
+      </c:forEach>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <div class="panel panel-default">
+   <div class="panel-heading">
+    <h4 class="panel-title">
+     <a data-toggle="collapse" data-parent="#accordion"
+      href="#collapseTwo"> Solr Response </a>
+    </h4>
+   </div>
+   <div id="collapseTwo" class="panel-collapse collapse">
+    <div class="panel-body">
+     <pre>${element.response }</pre>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</div>

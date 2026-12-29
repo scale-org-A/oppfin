@@ -1,0 +1,627 @@
+@CHARSET "UTF-8";
+
+/*************************************************************/
+/* Theme and layout related stuff */
+/*************************************************************/
+.btn-black,.btn-black:hover {
+ color: #fff;
+ background-color: black;
+ border-color: gray;
+}
+
+.btn-black:hover {
+ font-weight: bold;
+}
+
+.dropdown-menu {
+ z-index: 1002;
+}
+
+/** General style - layout related **/
+#first-row {
+ border-bottom: 1px solid #eeeeee;
+ margin-bottom: 15px;
+}
+
+.col-left {
+ /*max-width: 300px;*/
+ min-width: 285px;
+}
+
+/** Layout related stuff **/
+body,html {
+ height: 100%;
+}
+
+body #main-content {
+ padding: 0px 30px 0 30px;
+}
+
+/*************************************************************/
+/* Mobile related rules - responsive layout */
+/*************************************************************/
+@media ( min-width : 768px) {
+ #main-col-left .panel {
+  display: block;
+ }
+ #main-col-left .facet-mobile {
+  display: none;
+ }
+}
+
+@media ( max-width : 768px) {
+ #main-col-left .panel {
+  display: none;
+ }
+ #main-col-left .facet-mobile {
+  width: 100%;
+  display: block;
+ }
+ #main-col-left .facet-mobile:after {
+  clear: both;
+ }
+}
+
+/** Pagination **/
+@media ( min-width : 768px) {
+}
+
+@media ( max-width : 768px) {
+ .result-list .label-tag {
+  display: list-item;
+  margin-bottom: 5px;
+ }
+}
+
+/** Pagination **/
+@media ( min-width : 768px) {
+ #basic-pagination a,#basic-pagination span {
+  padding: 5px 11px;
+ }
+ #basic-pagination .gap {
+  display: inline-block;
+ }
+}
+
+@media ( max-width : 768px) {
+ #basic-pagination a,#basic-pagination span {
+  padding: 5px 5px;
+ }
+ #basic-pagination .gap {
+  display: none;
+ }
+}
+
+/*************************************************************/
+/* Preset bar - dark background, horizontal menu with icon */
+/*************************************************************/
+
+/**  Top navbar **/
+#navbar-top-container {
+ padding: 0 15px 0px 15px;
+ background-color: black;
+}
+
+#navbar-top-container .navbar-toggle {
+ margin-top: 4px;
+ margin-bottom: 4px;
+ border: none;
+}
+
+#navbar-top-container>.navbar-header,#navbar-top-container>.navbar-collapse
+ {
+ margin-right: -15px;
+ margin-left: -15px;
+ padding: 0 15px 0 15px;
+ font-weight: 200;
+}
+
+#navbar-top {
+ border-bottom: 5px solid #1EBBC0;
+ height: auto !important;
+ background-image: none;
+ margin-bottom: 0px;
+ position: relative;
+}
+
+.nav-collapse.collapse.in {
+ height: auto !important;
+}
+
+.navbar-nav>li>a {
+ padding-top: 10px !important;
+ padding-bottom: 10px !important;
+}
+
+.navbar {
+ min-height: 45px !important
+}
+
+/** List, list items and links **/
+#preset-bar li.active a {
+ background-color: rgba(0, 0, 0, 0);
+ position: relative;
+ background: none;
+ box-shadow: none;
+}
+
+.navbar-collapse.in #preset-bar li.active a,.navbar-collapse.collapsing #preset-bar li.active a
+ {
+ background-color: gray;
+}
+
+.navbar-collapse.in #preset-bar li.active>a:after,.navbar-collapse.collapsing #preset-bar li.active>a:after
+ {
+ display: none;
+}
+
+#preset-bar a {
+ letter-spacing: 0.1em;
+ font-weight: 200;
+}
+
+#preset-bar li.active>a:after,#preset-bar>a:hover:after {
+ content: " .";
+ display: block;
+ border: 1px solid red;
+ text-indent: -99em;
+ border-bottom: 0.6em solid #1EBBC0;
+ border-left: 0.6em solid rgba(0, 0, 0, 0);
+ border-right: 0.6em solid rgba(0, 0, 0, 0);
+ border-top: none;
+ height: 0px;
+ margin-left: -0.6em;
+ margin-top: 5px;
+ position: absolute;
+ left: 50%;
+ width: 1px;
+}
+
+/*************************************************************/
+/*                         Search bar                        */
+/*************************************************************/
+input:focus,textarea:focus {
+ border-color: rgba(30, 187, 192, 0.8) !important;
+}
+
+#search-bar .search-query,#search-bar .btn-search {
+ height: 44px;
+}
+
+#search-bar {
+ margin-bottom: 0px;
+ border-radius: 0;
+ padding-left: 0px;
+ padding-top: 40px;
+ padding-right: 0px;
+ padding-bottom: 40px;
+ border-bottom: 1px solid #BCBCBC;
+ background-color: #f5f5f5;
+}
+
+#search-bar #logo {
+ margin: auto;
+ float: none;
+ text-align: left;
+}
+
+#search-bar #logo-image {
+ max-height: 65px;
+ max-width: 250px;
+}
+
+#search-bar #logo-wrapper {
+ width: 270px;
+ margin-right: 25px;
+ margin-bottom: 10px;
+}
+
+#search-bar #edismax-query {
+ font-size: 20px;
+ border-radius: 3px;
+}
+/* #search-bar button[type=submit].btn {
+  padding: 10px 15px;
+} */
+/*
+#search-bar #logo #logo-text {
+	float: right;
+	margin-top: -5px;
+	left: auto;
+	top: auto;
+	clear: left;
+	color: #777;
+	font-size: 16px;
+	font-weight: bold;
+	position: relative;
+	display: block !important;
+}
+
+#search-bar #logo #logo-text:hover {
+	text-decoration: none;
+}
+
+.texture-black {
+	background: url("../images/texture-black.png") repeat scroll 0 0
+		rgba(0, 0, 0, 0);
+}
+
+.text-from-url {
+	font-size: 24px;
+	font-weight: bold;
+	margin-bottom: 14px;
+	color: #555;
+	line-height: 1.4em;
+}
+
+a.clear_input:hover {
+	text-decoration: none
+}
+*/
+
+/*************************************************************/
+/*                         Status bar                        */
+/*************************************************************/
+#search-status-bar {
+ float: left;
+ width: 100%;
+ margin-top: 15px;
+ margin-bottom: 10px;
+ min-height: 33px;
+ padding-bottom: 10px;
+ padding-left: 15px;
+ min-height: 33px;
+}
+
+#search-status-bar .status-text {
+ color: #999;;
+ font-size: 12px;
+ font-weight: normal;
+ font-weight: 200;
+}
+
+#search-status-bar h4 {
+ margin: 0;
+}
+
+#search-status-bar span.label {
+ padding: 5px 14px;
+ margin-right: 10px;
+}
+
+#search-status-bar #sort-combo {
+ float: right;
+}
+
+#search-status-bar .sort-col {
+ padding-right: 0;
+}
+
+#status {
+ padding: 15px 20px;
+ color: #777;
+ background-color: #fafafa;
+ border-top: 1px solid #fff;
+ border-bottom: 1px solid #e5e5e5;
+ margin-bottom: 20px;
+}
+
+/*************************************************************/
+/*                  Left column / facets                     */
+/*************************************************************/
+
+/*******************     CSS Checkbox      *******************/
+#main-col-left {
+ z-index: 1000;
+}
+
+#main-col-left h3.panel-title {
+ text-transform: uppercase;
+ font-weight: 400;
+font-size: 13px;
+}
+
+#main-col-left input[type=checkbox].css-checkbox {
+ position: absolute;
+ overflow: hidden;
+ clip: rect(0, 0, 0, 0);
+ height: 1px;
+ width: 1px;
+ margin: -1px;
+ padding: 0;
+ border: 0;
+}
+
+#main-col-left input[type=checkbox].css-checkbox+label.css-label {
+ padding-left: 20px;
+ height: 15px;
+ display: inline-block;
+ line-height: 15px;
+ background-repeat: no-repeat;
+ background-position: 0 0;
+ font-size: 12px;
+ vertical-align: middle;
+ cursor: pointer;
+ font-weight: 300;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ max-width: 75%;
+}
+
+#main-col-left input[type=checkbox].css-checkbox:checked+label.css-label
+ {
+ background-position: 0 -15px;
+}
+
+#main-col-left .css-label {
+ background-image: url(../images/lite-gray-check.png);
+}
+
+#main-col-left .facet-mobile button {
+ width: 100%;
+ margin-bottom: 10px;
+}
+/** attribute and style of elements when in the col-left **/
+
+/** SB stylesheet **/
+#main-col-left .panel .panel-body {
+ padding: 0;
+}
+
+#main-col-left .list-group .list-group-item:last-child {
+ border-bottom: none;
+}
+
+#main-col-left .list-group .list-group-item a {
+font-weight: 300;
+font-size: 90%;
+}
+
+#main-col-left .list-group .list-group-item:first-child {
+ border-top: none;
+}
+
+#main-col-left .list-group .list-group-item {
+ border-left: none;
+ border-right: none;
+ padding: 6px 10px;
+}
+
+#main-col-left .list-group {
+ margin-bottom: 0;
+}
+
+/*************************************************************/
+/*                          Results                          */
+/*************************************************************/
+#main-col-center h5 {
+ margin-top: 0;
+}
+
+.result-list {
+ list-style-type: none;
+ padding-left: 0;
+}
+
+.result-list .result-title {
+ text-overflow: ellipsis;
+ overflow: hidden;
+ white-space: nowrap;
+ margin: 0px;
+ font-size: 16px;
+ height: 20px;
+}
+
+.result-list {
+ font-size: 13px;
+ line-height: 17px;
+}
+
+.result-list .result {
+ margin-bottom: 30px;
+ font-weight: 300;
+}
+
+.result-list .label {
+ font-size: 12px;
+ margin-top: 15px;
+ margin-right: 15px;
+ padding: 5px;
+}
+
+/** tag attributes **/
+.result .label-tag {
+ background-color: rgba(42, 100, 150, 0.1);
+ font-weight: normal;
+}
+
+.result .label-tag.clickable {
+ cursor: pointer;
+ border: 1px solid lightblue;
+}
+
+.result .label-tag.selected {
+ border: 1px solid blue;
+ background-color: rgba(42, 100, 150, 0.25);
+}
+
+.result .label-tag.clickable:hover {
+ border: 1px solid blue;
+ background-color: rgba(42, 100, 150, 0.25);
+}
+
+.result .label-tag .field-label {
+ color: #999;
+}
+
+.result .label-tag .field-value {
+ color: black;
+ font-weight: 200;
+}
+/*************************************************************/
+/*                    BasicPagination                        */
+/*************************************************************/
+#basic-pagination {
+ text-align: center;
+ margin-bottom: 40px;
+ float: none;
+ margin-top: 40px;
+}
+
+#basic-pagination a,#basic-pagination span {
+ margin: 0px 4px 0 4px;
+ border: none;
+ color: #333;
+ display: inline-block;
+ line-height: 18px;
+ position: relative;
+ float: none;
+ padding: 5px 11px;
+ -webkit-border-radius: 4px;
+ -moz-border-radius: 4px;
+ border-radius: 4px
+}
+
+#basic-pagination a:hover {
+ text-decoration: none
+}
+
+#basic-pagination .prevLink,#basic-pagination .nextLink,#basic-pagination a:hover
+ {
+ background: #1B1B1B;
+ color: #ffffff;
+ text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+#basic-pagination .currentStep {
+ border: none;
+ background-color: #1B1B1B;
+ color: rgba(255, 255, 255, 0.75);
+}
+
+#basic-pagination .prevLink {
+ margin: 0 4px 4px 0;
+}
+
+#basic-pagination.nextLink {
+ margin: 4px 0 0 4px;
+}
+
+#basic-pagination .prevLink::after {
+ border-right: 14px solid #1B1B1B;
+ right: 98%;
+}
+
+#basic-pagination .nextLink::after {
+ border-left: 14px solid #1B1B1B;
+ left: 98%;
+}
+
+#basic-pagination .prevLink::after,#basic-pagination .nextLink::after {
+ content: " ";
+ display: block;
+ width: 0;
+ height: 0;
+ border-top: 13px solid transparent;
+ border-bottom: 13px solid transparent;
+ position: absolute;
+ top: 50%;
+ margin-top: -13px;
+ z-index: 2;
+}
+
+/*************************************************************/
+/*                           Footer                          */
+/*************************************************************/
+#footer p {
+ text-align: center;
+ margin: -10px;
+}
+
+/** Making the footer always appear at the bottom of the page **/
+#main-search-content {
+ padding-bottom: 80px;
+}
+
+#wrap {
+ min-height: 100%;
+ position: relative;
+}
+
+#footer {
+ padding: 20px 30px 0 0;
+ height: 60px;
+ margin-top: 25px;
+ border-top: 1px solid #e5e5e5;
+ background-color: #f5f5f5;
+ position: absolute;
+ bottom: 0;
+ width: 100%;
+}
+
+#footer #logo-footer {
+ width: 120px;
+ margin-bottom: 4px;
+ margin-left: -1px;
+}
+
+div.resultrow {
+ margin-bottom: 25px;
+}
+
+em {
+ font-weight: 800;
+ font-style: normal;
+}
+
+/*************************************************************/
+/*                    Debug utilities                        */
+/*************************************************************/
+.debug-wrapper {
+ border: dashed 1px aqua;
+ display: inherit;
+ padding: 2px;
+ background-color: lightcyan;
+}
+
+.popover {
+ max-width: 850px;
+ width: auto;
+ z-index: 2000;
+}
+
+/*************************************************************/
+/*                       View page                           */
+/*************************************************************/
+.viewpage h2{
+  margin-top:0;
+}
+
+.col-left .label-tag{
+  font-weight:normal;
+  text-align:left;
+  padding:0;
+  font-size:100%;
+  margin-bottom: 15px;
+  float: left;
+  width: 100%;
+  white-space:normal;
+}
+
+.col-left .label-tag > .field-label {
+  float: left;
+  font-weight: bold;
+  clear: both;
+  width: 100%;
+  color: #333;
+}
+
+.col-left .label-tag > .field-value {
+  float: left;
+  clear: both;
+  width: 100%;
+  line-height: 1.4em;
+  font-size: 13px;
+  color: #666;
+} 
